@@ -212,11 +212,9 @@ function normalizeGender(value) {
 
 function formatHeight(profile) {
   const raw = String(profile.heightText || "").trim();
-  const feetInches = raw.match(/^(\d+)(?:\.(\d{1,2}))?$/);
-  if (feetInches) {
-    return `${feetInches[1]} ft ${Number(feetInches[2] || 0)} in`;
-  }
-  if (raw) return raw;
+
+  // Prefer the normalized centimeter value from Supabase. This preserves
+  // spreadsheet values such as 5.10, which may arrive from the API as 5.1.
   if (profile.heightCm !== null && profile.heightCm !== undefined) {
     const totalInches = profile.heightCm / 2.54;
     const feet = Math.floor(totalInches / 12);
@@ -224,6 +222,13 @@ function formatHeight(profile) {
     if (inches === 12) return `${feet + 1} ft 0 in`;
     return `${feet} ft ${inches} in`;
   }
+
+  const feetInches = raw.match(/^(\d+)(?:\.(\d{1,2}))?$/);
+  if (feetInches) {
+    const inchText = feetInches[2] ? feetInches[2].padEnd(2, "0") : "0";
+    return `${feetInches[1]} ft ${Number(inchText)} in`;
+  }
+  if (raw) return raw;
   return "Not listed";
 }
 
