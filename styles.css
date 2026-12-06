@@ -1113,6 +1113,11 @@ input, select { border-color: #c59f6b; color: #442d1c; background: #f7ead0; }.pr
 .feature-strip article { border: 1px solid #c59f6b; border-radius: 16px; padding: 28px 24px; background: #f7ead0; }
 input::placeholder { color: #7a5b47; opacity: 1; }
 
+/* Keep the key profile identity text easy to read against the parchment card. */
+.name-filter input { color: #3b2419; font-weight: 700; }
+.name-filter input::placeholder { color: #5a3928; font-weight: 700; }
+.profile-card h3, .profile-card .profile-id { color: #3b2419; }
+
 /* Center the search-page brand in its header. */
 .shell > .topbar { justify-content: center; }
 .shell > .topbar { margin-bottom: 0; }
@@ -1254,6 +1259,9 @@ input::placeholder { color: #7a5b47; opacity: 1; }
 .age-range-row > label { max-width: 180px; }
 .age-height-row { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .age-height-row > label { min-width: 0; }
+.age-height-row > .height-filter { min-width: 0; }
+.age-height-row > .height-filter select { font-size: 14px; padding-left: 9px; padding-right: 26px; }
+.age-height-row { grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.2fr); }
 .age-heading-row { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: end; gap: 10px; }
 .age-heading-row .filter-section-title { margin-left: 10px; margin-right: 0; }
 .age-heading-row > label { margin-left: 10px; margin-right: 10px; }

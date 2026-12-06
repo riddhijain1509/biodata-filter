@@ -66,7 +66,12 @@ function prepareProfileSheet() {
 
   let headers = getSetupHeaders_(sheet);
   requiredHeaders.forEach(function(header) {
-    if (headers.indexOf(header) === -1) {
+    const incomeAliasExists =
+      header === "Income" &&
+      ["Income(in Lakhs)", "Income (in Lakhs)"].some(function(alias) {
+        return headers.indexOf(alias) !== -1;
+      });
+    if (headers.indexOf(header) === -1 && !incomeAliasExists) {
       sheet.getRange(1, sheet.getLastColumn() + 1).setValue(header);
       headers = getSetupHeaders_(sheet);
     }
@@ -78,6 +83,12 @@ function prepareProfileSheet() {
       columnByHeader[header] = index + 1;
     }
   });
+  if (!columnByHeader.Income) {
+    const incomeAlias = ["Income(in Lakhs)", "Income (in Lakhs)"].find(function(alias) {
+      return headers.indexOf(alias) !== -1;
+    });
+    if (incomeAlias) columnByHeader.Income = headers.indexOf(incomeAlias) + 1;
+  }
 
   const validationRowCount = Math.max(
     SHEET_SETUP_MAX_VALIDATION_ROWS - 1,
@@ -199,6 +210,41 @@ function backfillDobParts() {
   sheet.getRange(2, columns.month, rowCount, 1).setValues(monthValues);
   sheet.getRange(2, columns.year, rowCount, 1).setValues(yearValues);
   Logger.log("Existing DOB values were copied into the DOB Day, DOB Month, and DOB Year columns.");
+}
+
+/**
+ * Sorts complete profile rows by the numeric part of Profile ID.
+ * Example: G1, G2, G3 ... G10 instead of alphabetical G1, G10, G2.
+ * A temporary helper column is used so formulas such as PDF links remain intact.
+ */
+function sortProfilesByIdNumber() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_SETUP_SHEET_NAME);
+  if (!sheet) throw new Error("Missing sheet: " + SHEET_SETUP_SHEET_NAME);
+
+  const headers = getSetupHeaders_(sheet);
+  const profileIdColumn = headers.indexOf("Profile ID") + 1;
+  if (!profileIdColumn) throw new Error('Missing "Profile ID" column.');
+
+  const lastRow = sheet.getLastRow();
+  const lastColumn = sheet.getLastColumn();
+  if (lastRow < 3) return;
+
+  const helperColumn = lastColumn + 1;
+  const ids = sheet
+    .getRange(2, profileIdColumn, lastRow - 1, 1)
+    .getDisplayValues();
+  const sortKeys = ids.map(function(row) {
+    const match = String(row[0] || "").trim().match(/^([A-Z])\s*0*(\d+)$/i);
+    if (!match) return ["ZZ999999999"];
+    return [match[1].toUpperCase() + String(Number(match[2])).padStart(9, "0")];
+  });
+
+  sheet.getRange(1, helperColumn).setValue("__ProfileIdSortKey");
+  sheet.getRange(2, helperColumn, sortKeys.length, 1).setValues(sortKeys);
+  sheet.getRange(2, 1, lastRow - 1, helperColumn).sort({ column: helperColumn, ascending: true });
+  sheet.deleteColumn(helperColumn);
+
+  Logger.log("Profile rows sorted by numeric Profile ID.");
 }
 
 function splitDobParts_(value, timezone) {
