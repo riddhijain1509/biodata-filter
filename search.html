@@ -31,7 +31,18 @@
         <section class="results" aria-live="polite"><div class="results-head"><p id="approvedProfilesSummary" class="approved-profiles-summary">Your <span id="approvedProfilesCount">348</span> approved profiles are <span class="summary-arrow">↓</span></p></div><div id="resultsList" class="results-list"></div><div id="emptyState" class="empty-state" hidden>No profiles match these filters. Try widening a range or clearing one preference.</div></section>
       </section>
     </main>
+    <div id="exitConfirmDialog" class="exit-confirm" hidden>
+      <div class="exit-confirm__backdrop" data-exit-cancel></div>
+      <section class="exit-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle">
+        <h2 id="exitConfirmTitle">Are you sure you want to exit?</h2>
+        <p>Your selected filters will be cleared when you leave this page.</p>
+        <div class="exit-confirm__actions">
+          <button type="button" class="exit-confirm__stay" data-exit-cancel>Stay here</button>
+          <button type="button" class="exit-confirm__leave" id="confirmExitBtn">Exit</button>
+        </div>
+      </section>
+    </div>
     <script src="access-gate.js?v=20261025"></script>
-    <script src="app.js?v=20261206-height-format" type="module"></script>
+    <script src="app.js?v=20261212-exit-confirm" type="module"></script>
   </body>
 </html>

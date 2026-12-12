@@ -35,6 +35,55 @@ const emptyState = document.querySelector("#emptyState");
 const resetBtn = document.querySelector("#resetBtn");
 const dataStatus = document.querySelector("#dataStatus");
 const logoutBtn = document.querySelector("#logoutBtn");
+const exitConfirmDialog = document.querySelector("#exitConfirmDialog");
+const confirmExitBtn = document.querySelector("#confirmExitBtn");
+let pendingExitHref = "";
+
+function closeExitDialog() {
+  if (!exitConfirmDialog) return;
+  exitConfirmDialog.hidden = true;
+  pendingExitHref = "";
+}
+
+function openExitDialog(href) {
+  if (!exitConfirmDialog) return false;
+  pendingExitHref = href;
+  exitConfirmDialog.hidden = false;
+  (exitConfirmDialog.querySelector("[data-exit-cancel]") || confirmExitBtn)?.focus();
+  return true;
+}
+
+// Browser-native confirmation for refresh, tab close, or leaving via browser controls.
+function handleBeforeUnload(event) {
+  event.preventDefault();
+  event.returnValue = "Are you sure you want to exit?";
+}
+
+window.addEventListener("beforeunload", handleBeforeUnload);
+
+document.querySelectorAll('a[href]:not([target="_blank"])').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.href === window.location.href) return;
+    event.preventDefault();
+    openExitDialog(url.href);
+  });
+});
+
+document.querySelectorAll("[data-exit-cancel]").forEach((button) => {
+  button.addEventListener("click", closeExitDialog);
+});
+
+confirmExitBtn?.addEventListener("click", () => {
+  const destination = pendingExitHref;
+  closeExitDialog();
+  window.removeEventListener("beforeunload", handleBeforeUnload);
+  if (destination) window.location.assign(destination);
+});
+
+exitConfirmDialog?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeExitDialog();
+});
 
 function setDataStatus(message) {
   if (dataStatus) dataStatus.textContent = message;
