@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Search profiles | GlobalRistey</title>
     <meta name="description" content="Search approved biodata profiles by age, height, occupation, income, caste, Manglik status, and district." />
-    <link rel="stylesheet" href="styles.css?v=20261206-filter-width" />
+    <link rel="stylesheet" href="styles.css?v=20261212-gender-options" />
   </head>
   <body>
     <main class="shell">
@@ -19,7 +19,7 @@
           <div class="filter-content">
             <div class="filter-section-title quick-search-title">Feed your choice</div>
             <label class="wide-filter name-filter">Name or ID<input id="keyword" type="search" placeholder="Name or ID" /></label>
-            <label class="gender-filter">Gender<select id="gender"><option value="" selected hidden>Choose</option><option value="Female">F</option><option value="Male">M</option></select></label>
+            <label class="gender-filter">Gender<select id="gender"><option value="" selected hidden>Choose</option><option value="Female">👰 Bride</option><option value="Male">🤵 Groom</option></select></label>
             <label class="caste-filter">Caste<select id="caste"><option value="">Any</option><option value="OTHERS">OTHERS</option></select></label>
             <div class="age-height-row"><label>Min age<select id="minAge"><option value="">Any</option></select></label><label>Max age<select id="maxAge"><option value="">Any</option></select></label><label class="height-filter">Min height<select id="minHeight" aria-label="Minimum height"><option value="">Any</option><option value="152.4">5 ft</option><option value="154.94">5 ft 1 in</option><option value="157.48">5 ft 2 in</option><option value="160.02">5 ft 3 in</option><option value="162.56">5 ft 4 in</option><option value="165.1">5 ft 5 in</option><option value="167.64">5 ft 6 in</option><option value="170.18">5 ft 7 in</option><option value="172.72">5 ft 8 in</option><option value="175.26">5 ft 9 in</option><option value="177.8">5 ft 10 in</option><option value="180.34">5 ft 11 in</option><option value="182.88">6 ft</option></select></label></div>
             <label>Education<select id="education"><option value="">Any</option></select></label>
@@ -34,8 +34,7 @@
     <div id="exitConfirmDialog" class="exit-confirm" hidden>
       <div class="exit-confirm__backdrop" data-exit-cancel></div>
       <section class="exit-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="exitConfirmTitle">
-        <h2 id="exitConfirmTitle">Are you sure you want to exit?</h2>
-        <p>Your selected filters will be cleared when you leave this page.</p>
+        <h2 id="exitConfirmTitle">Do you want to leave?</h2>
         <div class="exit-confirm__actions">
           <button type="button" class="exit-confirm__stay" data-exit-cancel>Stay here</button>
           <button type="button" class="exit-confirm__leave" id="confirmExitBtn">Exit</button>
