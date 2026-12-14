@@ -75,6 +75,7 @@ function prepareProfileSheet() {
       header === "Manglik" &&
       [
         "Manglik/Ansik Manglik",
+        "Manglik/ Ansik Manglik",
         "Manglik / Ansik Manglik",
         "Mansik/Ansik Manglik",
         "Mansik / Ansik Manglik",
@@ -100,6 +101,7 @@ function prepareProfileSheet() {
   if (!columnByHeader.Manglik) {
     const manglikAlias = [
       "Manglik/Ansik Manglik",
+      "Manglik/ Ansik Manglik",
       "Manglik / Ansik Manglik",
       "Mansik/Ansik Manglik",
       "Mansik / Ansik Manglik",

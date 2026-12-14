@@ -129,6 +129,7 @@ function readProfilesFromSheet_(spreadsheet, sheet) {
     manglik: findSyncColumn_(headers, [
       "Manglik",
       "Manglik/Ansik Manglik",
+      "Manglik/ Ansik Manglik",
       "Manglik / Ansik Manglik",
       "Mansik/Ansik Manglik",
       "Mansik / Ansik Manglik",
