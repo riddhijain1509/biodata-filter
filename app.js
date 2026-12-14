@@ -1,7 +1,7 @@
 import {
   fetchProfilesFromSupabase,
   isSupabaseConfigured,
-} from "./supabase-client.js";
+} from "./supabase-client.js?v=20261214-manglik-normalize";
 
 let activeProfiles = [];
 

@@ -85,9 +85,17 @@ function mapSupabaseProfile(row) {
     caste: row.caste || "",
     occupation: row.occupation_category || "",
     education: row.education || "",
-    manglik: typeof row.manglik === "boolean" ? row.manglik : null,
+    manglik: normalizeManglikValue(row.manglik),
     pdfUrl: row.pdf_url || "",
   };
+}
+
+function normalizeManglikValue(value) {
+  if (typeof value === "boolean") return value;
+  const normalized = String(value ?? "").trim().toLowerCase();
+  if (["yes", "y", "true", "manglik"].includes(normalized)) return true;
+  if (["no", "n", "false", "non manglik", "non-manglik"].includes(normalized)) return false;
+  return null;
 }
 
 function toNullableNumber(value) {
