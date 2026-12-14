@@ -126,7 +126,13 @@ function readProfilesFromSheet_(spreadsheet, sheet) {
     height: findSyncColumn_(headers, ["Height", "Hight (0.00)"]),
     occupation: findSyncColumn_(headers, ["Occupation"]),
     income: findSyncColumn_(headers, ["Income", "Income(in Lakhs)", "Income (in Lakhs)"]),
-    manglik: findSyncColumn_(headers, ["Manglik"]),
+    manglik: findSyncColumn_(headers, [
+      "Manglik",
+      "Manglik/Ansik Manglik",
+      "Manglik / Ansik Manglik",
+      "Mansik/Ansik Manglik",
+      "Mansik / Ansik Manglik",
+    ]),
     familyDistrict: findSyncColumn_(headers, ["Family District"]),
     postingDistrict: findSyncColumn_(headers, [
       "Posting District",

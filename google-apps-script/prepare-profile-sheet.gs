@@ -71,7 +71,15 @@ function prepareProfileSheet() {
       ["Income(in Lakhs)", "Income (in Lakhs)"].some(function(alias) {
         return headers.indexOf(alias) !== -1;
       });
-    if (headers.indexOf(header) === -1 && !incomeAliasExists) {
+    const manglikAliasExists =
+      header === "Manglik" &&
+      [
+        "Manglik/Ansik Manglik",
+        "Manglik / Ansik Manglik",
+        "Mansik/Ansik Manglik",
+        "Mansik / Ansik Manglik",
+      ].some(function(alias) { return headers.indexOf(alias) !== -1; });
+    if (headers.indexOf(header) === -1 && !incomeAliasExists && !manglikAliasExists) {
       sheet.getRange(1, sheet.getLastColumn() + 1).setValue(header);
       headers = getSetupHeaders_(sheet);
     }
@@ -88,6 +96,15 @@ function prepareProfileSheet() {
       return headers.indexOf(alias) !== -1;
     });
     if (incomeAlias) columnByHeader.Income = headers.indexOf(incomeAlias) + 1;
+  }
+  if (!columnByHeader.Manglik) {
+    const manglikAlias = [
+      "Manglik/Ansik Manglik",
+      "Manglik / Ansik Manglik",
+      "Mansik/Ansik Manglik",
+      "Mansik / Ansik Manglik",
+    ].find(function(alias) { return headers.indexOf(alias) !== -1; });
+    if (manglikAlias) columnByHeader.Manglik = headers.indexOf(manglikAlias) + 1;
   }
 
   const validationRowCount = Math.max(
