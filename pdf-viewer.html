@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View biodata | GlobalRistey</title>
+    <link rel="stylesheet" href="styles.css?v=20261214-pdf-branch" />
+  </head>
+  <body class="pdf-viewer-page">
+    <main class="pdf-viewer-shell">
+      <header class="pdf-viewer-header">
+        <a class="brand" href="./search.html" aria-label="Back to profiles"><strong>GlobalRistey</strong></a>
+        <a class="pdf-viewer-back" href="./search.html">Back to profiles</a>
+      </header>
+      <section class="pdf-viewer-card" aria-label="Biodata PDF viewer">
+        <div class="pdf-viewer-toolbar">
+          <button id="prevPage" type="button" disabled>‹</button>
+          <span id="pageStatus">Loading PDF…</span>
+          <button id="nextPage" type="button" disabled>›</button>
+          <span class="pdf-toolbar-spacer"></span>
+          <button id="zoomOut" type="button" disabled>−</button>
+          <span id="zoomStatus">100%</span>
+          <button id="zoomIn" type="button" disabled>+</button>
+        </div>
+        <div id="pdfStatus" class="pdf-viewer-status" role="status">Preparing secure preview…</div>
+        <div id="pdfCanvasContainer" class="pdf-canvas-container" aria-live="polite"></div>
+        <div id="pdfFallback" class="pdf-viewer-fallback" hidden>
+          <iframe id="drivePreviewFrame" title="Biodata PDF preview" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script type="module" src="pdf-viewer.js?v=20261214-pdf-branch"></script>
+  </body>
+</html>

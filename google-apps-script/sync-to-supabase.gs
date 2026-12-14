@@ -126,7 +126,7 @@ function readProfilesFromSheet_(spreadsheet, sheet) {
     height: findSyncColumn_(headers, ["Height", "Hight (0.00)"]),
     occupation: findSyncColumn_(headers, ["Occupation"]),
     income: findSyncColumn_(headers, ["Income", "Income(in Lakhs)", "Income (in Lakhs)"]),
-    manglik: findSyncColumn_(headers, ["Manglik"]),
+    manglik: findSyncColumn_(headers, ["Manglik", "Mansik/Ansik Manglik", "Mansik / Ansik Manglik"]),
     familyDistrict: findSyncColumn_(headers, ["Family District"]),
     postingDistrict: findSyncColumn_(headers, [
       "Posting District",
@@ -208,6 +208,7 @@ function readProfilesFromSheet_(spreadsheet, sheet) {
       pdf_file_id: pdf.id,
       pdf_url: pdf.url,
       pdf_name: pdf.name,
+      pdf_storage_path: pdf.id ? buildPdfStoragePathForSync_(profileId, fullName) : null,
       date_of_birth: toSyncIsoDate_(
         buildSyncDobValue_(row, columns) || (columns.dob === -1 ? "" : row[columns.dob]),
         timezone
@@ -379,6 +380,14 @@ function extractSyncPdf_(rawValue, formula, richText, profileId, fullName) {
     url: url || null,
     name: url ? profileId + "-" + fullName + ".pdf" : null,
   };
+}
+
+function buildPdfStoragePathForSync_(profileId, fullName) {
+  const safeName = syncText_(fullName)
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+  return profileId + "-" + safeName + ".pdf";
 }
 
 function parseSyncHeight_(value) {

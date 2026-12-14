@@ -17,6 +17,7 @@ const columns = [
   "education",
   "manglik",
   "pdf_url",
+  "pdf_storage_path",
   "approved",
 ].join(",");
 
@@ -87,6 +88,7 @@ function mapSupabaseProfile(row) {
     education: row.education || "",
     manglik: typeof row.manglik === "boolean" ? row.manglik : null,
     pdfUrl: row.pdf_url || "",
+    pdfStoragePath: row.pdf_storage_path || "",
   };
 }
 

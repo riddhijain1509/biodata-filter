@@ -4,6 +4,10 @@ const PROFILE_SHEET_NAME = "Sheet1";
 const PROFILE_ID_COLUMN = "Profile ID";
 const NAME_COLUMN = "Name";
 const PDF_LINK_COLUMN = "Profile PDF Link";
+const PDF_STORAGE_BUCKET = "profile-pdfs";
+const PDF_STORAGE_URL_PROPERTY = "SUPABASE_URL";
+const PDF_STORAGE_SECRET_PROPERTY = "SUPABASE_SECRET_KEY";
+const PDF_STORAGE_STATE_PROPERTY = "SUPABASE_PDF_MIRROR_STATE";
 
 /**
  * Scans the Drive folder and creates, updates, or deletes Sheet rows using
@@ -81,6 +85,14 @@ function syncPdfProfilesFromDrive() {
         }
 
         const restrictionError = applyViewerRestrictions_(pdf.file);
+        const storagePath = buildPdfStoragePath_(profileId, pdf.profileName);
+        let storageError = "";
+        try {
+          mirrorPdfToSupabaseStorage_(pdf.file, storagePath);
+        } catch (error) {
+          storageError = error.message || String(error);
+          Logger.log("Could not mirror " + pdf.file.getName() + " to Supabase Storage: " + storageError);
+        }
         const pdfUrl =
           "https://drive.google.com/file/d/" + pdf.file.getId() + "/view";
         const linkCell = sheet.getRange(rowNumber, pdfLinkIndex + 1);
@@ -91,6 +103,11 @@ function syncPdfProfilesFromDrive() {
             ? "PDF linked, but its download restriction failed: " + restrictionError
             : "Viewer access enabled. Download, print, and copy are disabled for viewers."
         );
+        if (storageError) {
+          linkCell.setNote(
+            linkCell.getNote() + " Supabase Storage mirror failed: " + storageError
+          );
+        }
       });
     }
   } finally {
@@ -100,6 +117,61 @@ function syncPdfProfilesFromDrive() {
   // Changes made by Apps Script do not fire spreadsheet edit triggers.
   if (typeof syncSheetToSupabase === "function") {
     syncSheetToSupabase();
+  }
+}
+
+function buildPdfStoragePath_(profileId, profileName) {
+  const safeName = cleanText_(profileName)
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+  return profileId + "-" + safeName + ".pdf";
+}
+
+function mirrorPdfToSupabaseStorage_(file, storagePath) {
+  const properties = PropertiesService.getScriptProperties();
+  const supabaseUrl = cleanText_(properties.getProperty(PDF_STORAGE_URL_PROPERTY)).replace(/\/$/, "");
+  const secretKey = cleanText_(properties.getProperty(PDF_STORAGE_SECRET_PROPERTY));
+  if (!supabaseUrl || !secretKey) {
+    throw new Error("SUPABASE_URL and SUPABASE_SECRET_KEY are required for Storage mirroring.");
+  }
+
+  const fileId = file.getId();
+  const modifiedAt = file.getLastUpdated().getTime();
+  const state = getPdfMirrorState_();
+  if (state[fileId] && state[fileId].modifiedAt === modifiedAt && state[fileId].path === storagePath) return;
+
+  const response = UrlFetchApp.fetch(
+    supabaseUrl + "/storage/v1/object/" + PDF_STORAGE_BUCKET + "/" + encodeURIComponent(storagePath),
+    {
+      method: "post",
+      contentType: "application/pdf",
+      payload: file.getBlob().getBytes(),
+      headers: {
+        apikey: secretKey,
+        Authorization: "Bearer " + secretKey,
+        "x-upsert": "true",
+      },
+      muteHttpExceptions: true,
+    }
+  );
+  const status = response.getResponseCode();
+  if (status < 200 || status >= 300) {
+    throw new Error("Storage upload failed (" + status + "): " + response.getContentText());
+  }
+
+  state[fileId] = { modifiedAt: modifiedAt, path: storagePath };
+  properties.setProperty(PDF_STORAGE_STATE_PROPERTY, JSON.stringify(state));
+}
+
+function getPdfMirrorState_() {
+  const raw = PropertiesService.getScriptProperties().getProperty(PDF_STORAGE_STATE_PROPERTY);
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw) || {};
+  } catch (error) {
+    Logger.log("Resetting invalid PDF mirror state: " + error.message);
+    return {};
   }
 }
 

@@ -305,8 +305,11 @@ function matchesIncomeBand(incomeLpa, band) {
 function renderProfile(profile) {
   const age = calculateAge(profile.dateOfBirth);
   const previewUrl = toDrivePreviewUrl(profile.pdfUrl);
-  const pdfAction = previewUrl
-    ? `<a class="pdf-link" href="${escapeHtml(previewUrl)}" target="_blank" rel="noreferrer">View biodata PDF</a>`
+  const viewerUrl = profile.pdfStoragePath || previewUrl
+    ? `./pdf-viewer.html?path=${encodeURIComponent(profile.pdfStoragePath || "")}&src=${encodeURIComponent(previewUrl || "")}`
+    : "";
+  const pdfAction = viewerUrl
+    ? `<a class="pdf-link" href="${escapeHtml(viewerUrl)}" target="_blank" rel="noreferrer">View biodata PDF</a>`
     : `<span class="missing-pdf">PDF link pending</span>`;
 
   return `
