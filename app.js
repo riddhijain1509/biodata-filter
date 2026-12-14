@@ -38,6 +38,7 @@ const logoutBtn = document.querySelector("#logoutBtn");
 const exitConfirmDialog = document.querySelector("#exitConfirmDialog");
 const confirmExitBtn = document.querySelector("#confirmExitBtn");
 let pendingExitHref = "";
+let allowBrowserBack = false;
 
 function closeExitDialog() {
   if (!exitConfirmDialog) return;
@@ -53,13 +54,20 @@ function openExitDialog(href) {
   return true;
 }
 
-// Browser-native confirmation for refresh, tab close, or leaving via browser controls.
-function handleBeforeUnload(event) {
-  event.preventDefault();
-  event.returnValue = "Are you sure you want to exit?";
-}
+// Add a same-page history entry so the browser Back button can use our custom dialog.
+const exitGuardState = { ...(history.state || {}), exitGuard: true };
+history.replaceState(exitGuardState, "", window.location.href);
+history.pushState(exitGuardState, "", window.location.href);
 
-window.addEventListener("beforeunload", handleBeforeUnload);
+window.addEventListener("popstate", () => {
+  if (allowBrowserBack) {
+    allowBrowserBack = false;
+    return;
+  }
+  // Restore the guarded entry immediately, then let the custom dialog decide.
+  history.pushState(exitGuardState, "", window.location.href);
+  openExitDialog("__browser_back__");
+});
 
 document.querySelectorAll('a[href]:not([target="_blank"])').forEach((link) => {
   link.addEventListener("click", (event) => {
@@ -77,8 +85,13 @@ document.querySelectorAll("[data-exit-cancel]").forEach((button) => {
 confirmExitBtn?.addEventListener("click", () => {
   const destination = pendingExitHref;
   closeExitDialog();
-  window.removeEventListener("beforeunload", handleBeforeUnload);
-  if (destination) window.location.assign(destination);
+  if (destination === "__browser_back__") {
+    allowBrowserBack = true;
+    // The current guard entry and the original filter entry are both skipped.
+    window.history.go(-2);
+  } else if (destination) {
+    window.location.assign(destination);
+  }
 });
 
 exitConfirmDialog?.addEventListener("keydown", (event) => {

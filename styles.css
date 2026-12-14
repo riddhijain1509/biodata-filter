@@ -1076,6 +1076,7 @@ body::after { position: fixed; inset: 0; z-index: -1; content: ""; background: r
 .filter-content .filter-section-title { margin-top: 19px; }.filter-content > label { margin-top: 12px; }.filter-content .wide-filter { display: grid; }.filter-content .range-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }.filter-content .last-filter { margin-bottom: 0; }
 .filter-content .quick-search-title { color: #8d3d29; font-size: 17px; font-weight: 900; letter-spacing: .01em; text-align: center; }
 .filter-content .name-filter input { width: 100%; box-sizing: border-box; }
+.filter-content .name-filter input[type="search"] { padding-right: 8px; }
 .filter-content .gender-filter select { width: 84%; }
 .filter-content .caste-filter select { width: calc(100% + 8px); margin-left: -8px; }
 .filter-content input.has-value,
@@ -1274,7 +1275,7 @@ input::placeholder { color: #7a5b47; opacity: 1; }
 .height-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .height-parts select { min-width: 0; padding-left: 10px; padding-right: 24px; }
 @media (max-width: 760px) {
-  .filter-content { grid-template-columns: 1.3fr .7fr 1fr; gap: 3px; }
+  .filter-content { grid-template-columns: 1.9fr .55fr .9fr; gap: 3px; }
   .filter-content .wide-filter { grid-column: span 1; }
   .filter-content label { margin-left: 2px; margin-right: 2px; }
   .filter-content > label { margin-top: 8px; }
