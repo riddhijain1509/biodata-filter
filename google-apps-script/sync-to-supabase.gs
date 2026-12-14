@@ -336,11 +336,14 @@ function getSupabaseConnection_() {
 
 function findSyncColumn_(headers, acceptedNames) {
   const normalizedHeaders = headers.map(function(header) {
-    return header.toLowerCase();
+    return header.toLowerCase().replace(/[^a-z0-9]+/g, "");
   });
 
   for (let index = 0; index < acceptedNames.length; index++) {
-    const found = normalizedHeaders.indexOf(acceptedNames[index].toLowerCase());
+    const normalizedAccepted = acceptedNames[index]
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+    const found = normalizedHeaders.indexOf(normalizedAccepted);
     if (found !== -1) return found;
   }
   return -1;
