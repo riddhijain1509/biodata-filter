@@ -1272,7 +1272,7 @@ input::placeholder { color: #7a5b47; opacity: 1; }
 .age-heading-row > label { margin-left: 10px; margin-right: 10px; }
 .location-row { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .location-row datalist { display: none; }
-.location-row > label { min-width: 0; margin-left: 10px; margin-right: 10px; }
+.location-row > label { min-width: 0; margin-left: 0; margin-right: 0; }
 .height-field { min-width: 0; }
 .height-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 .height-parts select { min-width: 0; padding-left: 10px; padding-right: 24px; }
