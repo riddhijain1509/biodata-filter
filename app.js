@@ -197,6 +197,12 @@ function matchesProfile(profile, filters) {
     [
       profile.profileId,
       profile.name,
+      profile.gender,
+      profile.caste,
+      profile.occupation,
+      profile.education,
+      profile.familyDistrict,
+      profile.postingDistrict,
     ].join(" "),
   );
 
