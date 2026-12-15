@@ -322,7 +322,7 @@ function renderProfile(profile) {
         ${renderDetail("Income", profile.incomeText || (profile.incomeLpa !== null ? `${profile.incomeLpa} LPA` : "Not listed"))}
         ${renderDetail("Occupation", profile.occupation || "Not listed")}
         ${renderDetail("Education", profile.education || "Not listed")}
-        ${renderDetail("Caste", profile.caste || "Not listed")}
+        ${renderDetail("Caste/Surname", profile.caste || "Not listed")}
         ${renderDetail("Ansik/Manglik", profile.manglik === null ? "Not listed" : profile.manglik ? "Yes" : "No")}
         ${renderDetail("Family district", profile.familyDistrict || "Not listed")}
         ${renderDetail("Posting district", profile.postingDistrict || "Not listed")}
