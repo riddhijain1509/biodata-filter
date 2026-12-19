@@ -8,16 +8,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Yatra+One&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261110-brand-color" />
+    <link rel="stylesheet" href="styles.css?v=20261215-landing-signup" />
   </head>
-  <body class="landing-page">
+  <body class="landing-page" data-auth-page="signup">
     <main class="landing-shell">
       <header class="landing-nav">
         <div class="landing-brand-lockup"><a class="brand landing-brand" href="./" aria-label="GlobalRistey home"><span><strong>GlobalRistey</strong></span></a><img class="landing-hands" src="assets/hand-melap.png" alt="Joined hands representing a wedding ceremony" /></div>
       </header>
       <section class="landing-hero" aria-labelledby="landing-title">
-        <div class="hero-copy"><h1 id="landing-title" aria-label="To find the Perfect Match"><span aria-hidden="true">To</span> <span aria-hidden="true">find</span> <span aria-hidden="true">the</span> <span aria-hidden="true">Perfect</span> <span aria-hidden="true">Match</span></h1><div class="hero-actions"><a class="button" href="./signup.html?v=20261021">Let’s start <span aria-hidden="true">→</span></a></div></div>
+        <div class="hero-copy"><h1 id="landing-title" aria-label="To find the Perfect Match"><span aria-hidden="true">To</span> <span aria-hidden="true">find</span> <span aria-hidden="true">the</span> <span aria-hidden="true">Perfect</span> <span aria-hidden="true">Match</span></h1><div class="hero-actions"><form id="authForm" class="auth-form landing-access-form" aria-label="Access profile search">
+          <label>Your name<input id="fullName" type="text" autocomplete="name" required maxlength="160" placeholder="Full name" /></label>
+          <label>Mobile number<span class="phone-row"><select id="countryCode" aria-label="Country code"><option value="+91" selected>+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+61">+61</option><option value="+971">+971</option></select><input id="mobileNumber" type="tel" autocomplete="tel-national" required inputmode="numeric" placeholder="&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;" /></span></label>
+          <div id="authStatus" class="auth-status" role="status" hidden></div>
+          <button class="button auth-submit" type="submit"><span>Continue to profile search</span></button>
+        </form></div></div>
       </section>
     </main>
+    <script src="auth-page.js?v=20261215-full-name" type="module"></script>
   </body>
 </html>

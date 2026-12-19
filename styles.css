@@ -1167,6 +1167,12 @@ input::placeholder { color: #7a5b47; opacity: 1; }
 .landing-page .hero-actions { width: 100%; align-items: center; }
 .landing-page .hero-actions .button { min-width: 220px; min-height: 62px; padding: 16px 28px; font-size: 20px; }
 .landing-page .hero-visual { display: none !important; }
+.landing-access-form { width: min(100%, 390px); margin: 0 auto; padding: 22px; border: 1px solid rgba(248, 236, 216, .42); border-radius: 20px; background: rgba(55, 28, 34, .62); box-shadow: 0 16px 30px rgba(20, 8, 12, .24); text-align: left; }
+.landing-access-form label { display: block; color: #f8ecd8; font-weight: 700; }
+.landing-access-form input, .landing-access-form select { border-color: #c59f6b; background: #f8ecd8; color: #442d1c; }
+.landing-access-form .auth-submit { width: 100%; margin-top: 4px; opacity: 1; transform: none; animation: none; }
+.landing-access-form .auth-status { margin-top: 2px; background: #f8ecd8; }
+.landing-access-form #mobileNumber::placeholder { font-size: 23px; letter-spacing: 1px; }
 @media (max-width: 760px) {
   .landing-page .landing-shell { width: min(100% - 28px, 600px); }
   .landing-page .landing-nav { padding-top: 24px; }
@@ -1421,4 +1427,20 @@ input::placeholder { color: #7a5b47; opacity: 1; }
   .landing-page .landing-brand strong { font-size: 38px; }
   .landing-page .landing-hero { padding: 40px 0 90px; }
   .landing-page .hero-copy h1 { font-size: clamp(48px, 15vw, 72px); margin-bottom: 30px; }
+}
+
+/* Keep the mobile landing form and call-to-action within one viewport. */
+@media (max-width: 760px) {
+  .landing-page .landing-shell { width: min(100% - 28px, 600px); min-height: 100svh; }
+  .landing-page .landing-nav { padding-top: 8px; }
+  .landing-page .landing-brand-lockup { gap: 4px; }
+  .landing-page .landing-brand strong { font-size: 32px; }
+  .landing-page .landing-hands { width: calc(100vw + 64px); max-width: none; margin-left: -32px; clip-path: inset(0 0 8% 0); }
+  .landing-page .landing-hero { position: static; top: auto; margin: 0; padding: 8px 0 16px; }
+  .landing-page .hero-copy h1 { margin-bottom: 12px; font-size: clamp(42px, 12vw, 58px); line-height: .82; }
+  .landing-page .hero-copy h1 span:nth-child(4) { margin-top: 7px; }
+  .landing-page .hero-copy h1 span:nth-child(5) { margin-top: 5px; }
+  .landing-page .hero-actions { margin-top: 12px; }
+  .landing-access-form { width: 100%; box-sizing: border-box; gap: 9px; padding: 14px; border-radius: 16px; }
+  .landing-access-form .auth-submit { min-height: 52px; padding: 12px 16px; font-size: 18px; }
 }

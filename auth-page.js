@@ -26,12 +26,21 @@ form?.addEventListener("submit", async (event) => {
 });
 
 async function signup() {
-  const firstName = fieldValue("firstName");
-  const lastName = fieldValue("lastName");
+  const fullName = fieldValue("fullName");
+  const legacyFirstName = fieldValue("firstName");
+  const legacyLastName = fieldValue("lastName");
   const countryCode = fieldValue("countryCode") || "+91";
   const phone = normalizeMobileNumber(`${countryCode}${fieldValue("mobileNumber")}`);
 
-  if (!firstName || !lastName) throw new Error("Enter your first and last name.");
+  const nameParts = fullName.split(/\s+/).filter(Boolean);
+  const firstName = fullName
+    ? (nameParts.length > 1 ? nameParts.slice(0, -1).join(" ") : nameParts[0])
+    : legacyFirstName;
+  const lastName = fullName
+    ? (nameParts.length > 1 ? nameParts[nameParts.length - 1] : nameParts[0])
+    : legacyLastName;
+
+  if (!firstName || !lastName) throw new Error("Enter your full name.");
   await recordVisitor({ firstName, lastName, phoneNumber: phone });
   window.localStorage.setItem(VISITOR_ACCESS_KEY, "true");
   form.reset();
